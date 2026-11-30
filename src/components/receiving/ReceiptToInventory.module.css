@@ -1,0 +1,58 @@
+.panel { background: #14141B; border: 1px solid #2A2935; border-radius: 6px; padding: 24px; height: 100%; box-sizing: border-box; }
+.left { display: flex; flex-direction: column; gap: 20px; }
+.lbl { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .08em; color: #A9A6B8; }
+.item { font-family: Inter, sans-serif; font-size: 16px; color: #F4F3F7; }
+.fields { display: flex; gap: 32px; font-family: "JetBrains Mono", monospace; font-size: 12px; }
+.fk { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .08em; color: #A9A6B8; margin-bottom: 6px; }
+.fv { color: #F4F3F7; font-variant-numeric: tabular-nums; }
+.u { text-decoration: underline; text-decoration-color: rgba(236,230,218,0.4); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.select { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 1px solid #2A2935; border-radius: 4px; background: #1B1A24; color: #F4F3F7; font-family: "JetBrains Mono", monospace; font-size: 13px; transition: border-color 200ms ease-out; }
+.select svg { color: #A9A6B8; flex-shrink: 0; }
+.picked { border-color: #ECE6DA; }
+.chev { margin-left: auto; }
+.newLoc { margin-top: 8px; font-size: 13px; color: #A9A6B8; }
+.btn { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: 4px; background: #F4F3F7; color: #14141B; font-weight: 500; font-size: 14px; }
+.rightCol { position: relative; }
+.arrow { position: absolute; left: -12px; top: 50%; transform: translateY(-50%); z-index: 1; }
+.head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.updated { font-size: 12px; color: #A9A6B8; }
+.table { font-family: "JetBrains Mono", monospace; font-size: 12px; color: #F4F3F7; --table-border-color: #2A2935; font-variant-numeric: tabular-nums; }
+.table th { color: #A9A6B8; font-weight: 400; font-size: 11px; letter-spacing: .04em; white-space: nowrap; }
+.table { width: 100%; table-layout: fixed; }
+.tableWrap { min-width: 0; width: 100%; }
+.table th:first-child { width: 34%; }
+.table th:nth-child(2) { width: 29%; }
+.table th:nth-child(3) { width: 21%; }
+.table th:last-child { width: 16%; }
+.table td { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 767px) { .panel { padding: 16px; } .table th, .table td { padding-inline: 4px; } .table th { white-space: normal; } }
+.num { text-align: right !important; }
+.onhand { display: inline-flex; align-items: center; gap: 8px; }
+.chip { margin-top: 4px; font-size: 11px; color: rgba(236,230,218,0.7); }
+.count { color: #A9A6B8; transition: color 200ms ease-out; }
+.countDone { color: #F4F3F7; }
+.ph { color: #A9A6B8; }
+.table td { vertical-align: top; }
+.dim { opacity: .6; }
+@media (max-width: 991px) { .arrow { display: none; } }
+.selWrap { position: relative; }
+@media (min-width: 768px) { .selWrap { padding-bottom: 241px; } }
+.receiptRow { transition: background-color 200ms ease-out; }
+.rowUpdated { background: color-mix(in srgb, var(--sy-paper) 6%, transparent); }
+.focus { border-color: rgba(236,230,218,0.6); }
+.chev { transition: transform 150ms ease-out; }
+.chevOpen { transform: rotate(180deg); }
+.dropdown { position: absolute; left: 0; right: 0; top: 44px; z-index: 5; background: #1B1A24; border: 1px solid #2A2935; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); padding: 4px; }
+.opt { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: 4px; font-family: "JetBrains Mono", monospace; font-size: 12px; color: #F4F3F7; transition: background-color 120ms ease-out; }
+.opt svg { color: #A9A6B8; flex-shrink: 0; }
+.optHi { background: rgba(244,243,247,0.06); }
+.optPress { background: rgba(236,230,218,0.12); }
+.optCheck { margin-left: auto; color: #F4F3F7 !important; }
+.optNew { font-family: Inter, sans-serif; color: #A9A6B8; }
+.divider { height: 1px; background: #2A2935; margin: 4px 0; }
+
+@media (max-width: 767px) { .table th:nth-child(2), .table td:nth-child(2), .table th:nth-child(3), .table td:nth-child(3) { display: none; } }
+@media (max-width: 767px) {
+  .dropdown { position: static; }
+  .static *, .static *::before, .static *::after { animation: none !important; transition: none !important; }
+}

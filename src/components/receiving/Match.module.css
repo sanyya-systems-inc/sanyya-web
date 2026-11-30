@@ -1,0 +1,22 @@
+.pair { display: flex; gap: 32px; align-items: center; justify-content: center; }
+.figCol { margin: 0; display: flex; flex-direction: column; min-width: 0; }
+.fig3 { width: 440px; height: auto; max-width: 100%; object-fit: contain; }
+.figCol img { opacity: 1; }
+/* The drawing column has no header above it, so the 56px header gap is dropped and the
+   grid's align="center" centers the drawing against the text column instead. The columns
+   only sit side by side from Mantine's lg breakpoint up, so the gap stays below it. */
+@media (min-width: 62em) { .drawCol > div { margin-top: 0; } }
+@media (max-width: 767px) {
+  .pair { flex-direction: column; align-items: flex-start; }
+  .fig3 { width: 100%; height: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .figCol img { opacity: 1; transform: none; transition: none; } }
+.quiet { margin: 20px 0 0; font-size: 14px; color: #A9A6B8; }
+.link { color: #F4F3F7; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.link:hover { text-decoration: underline; }
+.mOnly { display: none; }
+@media (max-width: 767px) {
+  .dOnly { display: none; }
+  .pair, .figCol { width: 100%; }
+  .mOnly.mFig { display: block; width: 100%; height: auto; max-width: none; min-width: 0; }
+}

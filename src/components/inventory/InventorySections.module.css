@@ -1,0 +1,49 @@
+.imp { background: #14141B; border: 1px solid #2A2935; border-radius: 10px; padding: 24px; min-height: 380px; display: flex; flex-direction: column; }
+.drop { flex: 1; border: 1px dashed #3A3946; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; transition: border-color 200ms, background 200ms; }
+.dropHot { border-color: #ECE6DA; background: rgba(236,230,218,.04); }
+.file { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 6px; background: #1B1A24; border: 1px solid #2A2935; font-family: "JetBrains Mono", monospace; font-size: 13px; color: #F4F3F7; }
+.file svg { color: #A9A6B8; }
+.dropHint { font-size: 13px; color: #6B6878; }
+.impTable { font-size: 14px; color: #F4F3F7; }
+.impHead, .impRow { display: grid; grid-template-columns: 1.3fr 1.2fr 70px; gap: 12px; padding: 12px 0; border-bottom: 1px solid #2A2935; }
+.impHead { font-family: "JetBrains Mono", monospace; font-size: 11px; color: #A9A6B8; padding-top: 0; }
+.impRow > span:nth-child(2), .impRow > span:nth-child(3) { font-family: "JetBrains Mono", monospace; font-size: 12px; }
+.impRow > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r { text-align: right; }
+.more { padding: 12px 0; font-family: "JetBrains Mono", monospace; font-size: 12px; color: #6B6878; }
+.done { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-family: "JetBrains Mono", monospace; font-size: 13px; color: #ECE6DA; }
+@media (max-width: 47.99em) { .impHead, .impRow { grid-template-columns: 1fr 60px; } .impHead > span:nth-child(2), .impRow > span:nth-child(2) { display: none; } }
+.big { display: flex; align-items: baseline; gap: 10px; margin: 8px 0; }
+.bigNum { font-family: "JetBrains Mono", monospace; font-size: 56px; line-height: 1; color: #F4F3F7; }
+.stepper { display: flex; align-items: center; justify-content: space-between; height: 56px; border: 1px solid #2A2935; border-radius: 10px; background: #1B1A24; padding: 0 8px; }
+.stepper > span:not(.mono) { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 8px; background: #2A2935; }
+.hist { display: flex; flex-direction: column; }
+.histRow { display: grid; grid-template-columns: 36px 1fr; column-gap: 8px; padding: 10px 0; border-bottom: 1px solid #2A2935; font-size: 14px; }
+.histRow > span:nth-child(3) { grid-column: 2; font-size: 12px; }
+.lock { position: absolute; inset: 0; background: #0B0B0F; padding: 90px 20px 20px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.lockTime { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 76px; line-height: 1; color: #F4F3F7; letter-spacing: -0.02em; }
+.lockDate { font-size: 15px; color: #A9A6B8; margin-bottom: 28px; }
+.note { width: 100%; background: #1B1A24; border: 1px solid #2A2935; border-radius: 16px; padding: 14px; opacity: 0; transform: translateY(-24px); transition: opacity 400ms, transform 400ms; }
+.noteOn { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .note { opacity: 1; transform: none; } }
+.noteHead { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #F4F3F7; margin-bottom: 6px; }
+.noteHead img { border-radius: 4px; }
+.noteNow { margin-left: auto; font-family: "JetBrains Mono", monospace; font-weight: 400; font-size: 11px; color: #6B6878; }
+.noteText { font-size: 15px; line-height: 1.45; color: #D9D7E0; }
+.noteText svg { vertical-align: -2px; color: #F2A93B; }
+.useRow { display: grid; grid-template-columns: 32px 20px 1fr auto; gap: 8px; align-items: center; padding: 9px 0; border-bottom: 1px solid #2A2935; font-size: 14px; }
+.note + .note { margin-top: 8px; }
+.rise { animation: rise 400ms ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+
+.fileHeader { display: flex; align-items: center; gap: 8px; padding-bottom: 20px; margin-bottom: 16px; border-bottom: 1px solid var(--sy-border); font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--sy-text); }
+.impFig { display: flex; align-items: center; justify-content: center; }
+.impImg {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  opacity: 1;
+}
+@media (max-width: 767px) { .impImg { width: auto; max-width: 100%; max-height: 160px; } }
+@media (prefers-reduced-motion: reduce) { .impImg { opacity: 1; transform: none; transition: none; } }

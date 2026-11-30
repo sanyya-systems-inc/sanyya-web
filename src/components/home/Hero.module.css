@@ -1,0 +1,15 @@
+.hero { position: relative; display: flex; align-items: center; height: calc(100svh - 64px); min-height: 720px; background: var(--sy-bg); isolation: isolate; overflow-x: clip; }
+.hero > div { width: 100%; }
+.headline { font-size: 64px; line-height: 1.05; letter-spacing: 0; }
+.sub { color: var(--sy-muted); max-width: 520px; font-size: 18px; line-height: 1.6; }
+.link { display: inline-flex; align-items: center; gap: 6px; color: var(--sy-text); text-decoration: none; font-weight: 500; font-size: 16px; padding: 6px 4px; border-radius: 4px; }
+.link:hover { color: var(--sy-paper); }
+@media (max-width: 61.99em) { .hero { height: auto; min-height: 0; padding: 72px 0; } .headline { font-size: 44px; } }
+@media (max-width: 47.99em) { .hero { --sy-hero-phone-scale: .75; } }
+
+@media (max-width: 767px) {
+  .hero { padding-bottom: 48px; }
+  .copy { gap: 12px; }
+  .actions { margin-top: 0; }
+  .visual { margin-top: 16px !important; }
+}
