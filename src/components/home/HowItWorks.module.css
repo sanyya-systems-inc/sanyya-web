@@ -1,0 +1,190 @@
+
+
+.steps { position: relative; }
+
+/* dashed connector behind the step numbers (desktop) */
+.steps::before {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: 12px;
+  right: 12px;
+  border-top: 1px dashed #3a3947;
+}
+
+.step { position: relative; }
+
+.num {
+  position: relative;
+  display: inline-block;
+  background: var(--sy-bg);
+  padding-right: 16px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--sy-paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.stepTitle { margin-top: 20px; font-family: "Space Grotesk", sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; color: var(--sy-text); }
+.stepBody { margin-top: 10px; color: var(--sy-muted); font-size: 15px; line-height: 1.6; }
+
+/* ---------- mock cards ---------- */
+.mock {
+  position: relative;
+  margin-top: 24px;
+  height: 200px;
+  background: var(--sy-surface);
+  border: 1px solid var(--sy-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.mockPad { padding: 18px; }
+.mockLabel {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sy-muted);
+  margin-bottom: 12px;
+}
+
+/* step 1: mini slip + scan frame */
+.miniSlip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 62%;
+  transform: translate(-50%, -50%) rotate(-2deg);
+  background: var(--sy-paper);
+  color: var(--sy-ink);
+  border-radius: 4px;
+  padding: 14px 16px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+.slipVendor { font-family: "Inter", sans-serif; font-weight: 500; font-size: 12px; }
+.slipNo { font-size: 10px; opacity: 0.7; margin-top: 2px; }
+.slipRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 10px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(20, 20, 27, 0.35);
+  font-variant-numeric: tabular-nums;
+}
+.scanFrame { position: absolute; inset: 26px; pointer-events: none; }
+.corner { position: absolute; width: 18px; height: 18px; border: 1.5px solid var(--sy-paper); }
+.ctl { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.ctr { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+.cbl { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+.cbr { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+
+/* step 2: checklist */
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--sy-border);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--sy-text);
+}
+.checkBox { width: 13px; height: 13px; flex: none; border: 1px solid var(--sy-border); border-radius: 3px; }
+.checkName { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.checkQty { color: var(--sy-muted); font-variant-numeric: tabular-nums; }
+.chip {
+  flex: none;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sy-amber);
+  border: 1px solid var(--sy-amber);
+  border-radius: 3px;
+  padding: 2px 6px;
+}
+.camTile {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--sy-raised);
+  border: 1px solid var(--sy-border);
+  color: var(--sy-muted);
+}
+
+/* step 3: location picker + notification */
+.picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--sy-raised);
+  border: 1px solid var(--sy-border);
+  border-radius: 4px;
+  padding: 10px 12px;
+  color: var(--sy-muted);
+}
+.pickerLoc { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; color: var(--sy-text); }
+.slack {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  background: var(--sy-raised);
+  border: 1px solid var(--sy-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.slackIcon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--sy-surface);
+  border: 1px solid var(--sy-border);
+  color: var(--sy-paper);
+}
+.slackBody { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.slackTitle { font-size: 12px; font-weight: 500; color: var(--sy-text); }
+.slackSub { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10px; color: var(--sy-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- mobile: vertical line down the left ---------- */
+@media (max-width: 48em) {
+
+
+  .steps::before {
+    top: 8px;
+    bottom: 8px;
+    left: 21px;
+    right: auto;
+    border-top: 0;
+    border-left: 1px dashed #3a3947;
+  }
+  .num { padding-right: 0; padding-bottom: 0; padding-left: 0; background: transparent; }
+  .step { padding-left: 56px; }
+  .step .num {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 44px;
+    background: var(--sy-bg);
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 767px) {
+  .stepBody { margin-top: 12px; }
+  .mock { margin-top: 32px; }
+}

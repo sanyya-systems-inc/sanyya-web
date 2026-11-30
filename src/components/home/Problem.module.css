@@ -1,0 +1,20 @@
+
+
+.card { position: relative; overflow: hidden; background: var(--sy-surface); border: 1px solid var(--sy-border); border-radius: 6px; padding: 28px; height: 100%; }
+.stub { position: relative; display: flex; align-items: center; margin-inline: -28px; padding-inline: 28px; padding-bottom: 16px; border-bottom: 1px dashed #3a3947; }
+.stub::before, .stub::after { content: ""; position: absolute; top: 100%; width: 12px; height: 12px; border-radius: 50%; background: var(--sy-bg); transform: translateY(-50%); }
+.stub::before { left: -7px; }
+.stub::after { right: -7px; }
+.fig {
+  display: block;
+  height: 140px;
+  width: 100%;
+  object-fit: contain;
+  margin-bottom: 8px;
+  opacity: 1;
+}
+.q { margin-top: 20px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 15px; line-height: 1.5; color: var(--sy-text); }
+.a { margin-top: 10px; color: var(--sy-muted); font-size: 15px; line-height: 1.6; }
+@media (min-width: 48em) { .h2b { display: block; } }
+@media (max-width: 48em) { .body { font-size: 17px; } .fig { height: 120px; } }
+@media (prefers-reduced-motion: reduce) { .fig { opacity: 1; transform: none; transition: none; } }

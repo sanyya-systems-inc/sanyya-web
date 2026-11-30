@@ -1,0 +1,38 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.chip {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--sy-muted);
+  border: 1px solid var(--sy-border);
+  border-radius: 4px;
+  padding: 7px 12px;
+  background: transparent;
+  white-space: nowrap;
+}
+
+.figWrap {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fig {
+  display: block;
+  width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fig { opacity: 1; transform: none; transition: none; }
+}
+@media (max-width: 47.99em) { .fig { max-height: 180px; } }

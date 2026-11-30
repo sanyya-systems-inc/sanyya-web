@@ -1,0 +1,104 @@
+
+
+
+/* ---------- feature list ---------- */
+.features { list-style: none; margin: 0; padding: 0; }
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid var(--sy-border);
+}
+.feature:last-child { border-bottom: 1px solid var(--sy-border); }
+.fIcon { flex: none; display: inline-flex; color: var(--sy-paper); margin-top: 2px; }
+.fText { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fTitle { font-weight: 500; font-size: 16px; color: var(--sy-text); }
+.fLine { color: var(--sy-muted); font-size: 14px; line-height: 1.55; }
+@media (max-width: 47.99em) { .feature { padding-block: 8px; } }
+
+.explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  color: var(--sy-text);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.explore:hover { color: var(--sy-paper); }
+.exploreMobile { display: none; }
+@media (max-width: 767px) {
+  .exploreDesktop { display: none; }
+  .exploreMobile { display: inline-flex; }
+}
+
+/* ---------- inventory table mock ---------- */
+.table {
+  width: 100%;
+  background: var(--sy-surface);
+  border: 1px solid var(--sy-border);
+  border-radius: 6px;
+  overflow: hidden;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--sy-text);
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  color: var(--sy-muted);
+  border-bottom: 1px solid var(--sy-border);
+  font-size: 12px;
+}
+.grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.colItem { width: 30%; }
+.colLoc { width: 24%; }
+.colLot { width: 16%; }
+.colExp { width: 14%; }
+.colQty { width: 16%; }
+.grid th, .grid td {
+  padding: 8px 16px;
+  text-align: left;
+  font-weight: 400;
+  border-bottom: 1px solid var(--sy-border);
+  vertical-align: middle;
+}
+.grid tbody tr:last-child td { border-bottom: 0; }
+.grid tbody td { height: 60px; }
+.grid th {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sy-muted);
+}
+.tLoc { white-space: nowrap; }
+.tItem { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.tNum { text-align: right; font-variant-numeric: tabular-nums; }
+.chip {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sy-amber);
+  border: 1px solid var(--sy-amber);
+  border-radius: 3px;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
+@media (max-width: 48em) {
+
+  .body { font-size: 17px; }
+  .grid th:nth-child(3), .grid td:nth-child(3),
+  .grid th:nth-child(4), .grid td:nth-child(4) { display: none; }
+  .tLoc { white-space: normal; }
+  .chip { white-space: normal; text-align: center; }
+  .grid tbody td { height: auto; min-height: 60px; }
+}

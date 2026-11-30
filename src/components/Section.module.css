@@ -1,0 +1,31 @@
+.section { margin: 0; padding-block: 48px; isolation: isolate; }
+@media (min-width: 48em) { .section { padding-block: 96px; } }
+@media (min-width: 62em) { .section { padding-block: 128px; } }
+.aboutStory { padding-block: 48px; }
+.aboutHero { padding-top: 96px; padding-bottom: 48px; }
+@media (min-width: 48em) {
+  .aboutStory { padding-block: 80px; }
+  .aboutHero { padding-top: 160px; padding-bottom: 80px; }
+}
+@media (max-width: 767px) {
+  .aboutStory, .aboutFounder { padding-block: 24px; }
+  .aboutHero { padding-bottom: 24px; }
+}
+.head { display: flex; flex-direction: column; }
+.head > * { margin: 0; }
+.title { margin-top: 0 !important; }
+.body { margin-top: 20px !important; color: var(--sy-muted); font-size: 18px; line-height: 1.6; max-width: 640px; }
+.content { margin-top: 56px; }
+@media (max-width: 48em) { .body { font-size: 17px; } }
+
+@media (max-width: 767px) {
+  .section, .aboutStory, .aboutFounder { padding-block: 48px; }
+  .aboutHero { padding-bottom: 48px; }
+  .body { margin-top: 12px !important; }
+  .content { margin-top: 32px; }
+}
+
+@media (max-width: 767px) {
+  .section :global(.mantine-Grid-root) { --grid-gutter: 32px !important; }
+  .section :global(.mantine-Grid-col) > .content { margin-top: 0; }
+}

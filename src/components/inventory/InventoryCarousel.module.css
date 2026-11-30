@@ -1,0 +1,8 @@
+.root { width: 100%; min-width: 0; }
+.track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.track::-webkit-scrollbar { display: none; }
+.card { flex: 0 0 85vw; scroll-snap-align: start; min-width: 0; display: flex; flex-direction: column; }
+.card:focus:not(:focus-visible) { outline: none; }
+.title { margin: 0; font-family: var(--sy-font-display); font-size: var(--sy-mobile-card-size); font-weight: 600; line-height: var(--sy-mobile-card-leading); color: var(--sy-text); text-align: left; flex-shrink: 0; }
+.body { margin: 12px 0 0; color: var(--sy-muted); text-align: left; font-size: var(--sy-mobile-body-size); line-height: var(--sy-mobile-body-leading); flex-shrink: 0; }
+.phone { display: flex; justify-content: center; max-height: 520px; margin-top: 32px; }

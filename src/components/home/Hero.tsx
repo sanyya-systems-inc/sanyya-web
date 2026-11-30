@@ -1,59 +1,39 @@
-import { ArrowDown } from "lucide-react";
-import { GradientButton } from "@/components/site/ui";
-import { Reveal } from "@/components/site/Reveal";
-import { ChaosThread } from "./ChaosThread";
+import { StartButton } from "@/components/Waitlist";
+import { Grid, Group, Stack, Text, Title } from "@mantine/core";
+import { Link } from "@tanstack/react-router";
+import { IconArrowRight } from "@tabler/icons-react";
+import { Container } from "@/components/Shell";
+import { ReceivingDemo } from "@/components/receiving/ReceivingDemo";
+import raw from "./Hero.module.css";
+
+const c = raw as Record<string, string>;
+const cx = (...k: string[]) => k.map((n) => c[n] ?? "").join(" ");
 
 export function Hero() {
-  const scrollToRoles = () => {
-    document
-      .getElementById("where-you-sit")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   return (
-    <section className="relative bg-background pb-4 pt-28 md:pt-40 lg:pt-48">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="mx-auto max-w-4xl text-center">
-          <Reveal>
-            <h1 className="font-display text-balance text-[clamp(2.25rem,5vw,3.75rem)] leading-[0.98] tracking-[-0.03em] text-foreground">
-              &ldquo;What has our lead program cost us so far?&rdquo;
-            </h1>
-          </Reveal>
-
-          <Reveal delay={0.05}>
-            <p className="mx-auto mt-8 max-w-[64ch] text-pretty text-lg font-normal leading-[1.7] text-muted-foreground md:text-xl">
-              Most teams cannot answer that without digging through invoices, inboxes, and someone's
-              memory.
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <div className="mx-auto mt-10 flex max-w-md flex-col items-stretch sm:max-w-none sm:flex-row sm:justify-center">
-              <GradientButton
-                as="button"
-                onClick={scrollToRoles}
-                size="lg"
-                className="w-full sm:w-auto"
-              >
-                This sounds familiar <ArrowDown className="size-4" />
-              </GradientButton>
-            </div>
-          </Reveal>
-        </div>
-
-        {/* The artifact */}
-        <Reveal delay={0.15}>
-          <div className="relative mx-auto mt-20 max-w-5xl md:mt-28 lg:ml-auto lg:mr-0 lg:pl-12">
-            <div className="max-h-[760px] overflow-hidden">
-              <ChaosThread />
-            </div>
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent via-background/70 to-background"
-            />
-          </div>
-        </Reveal>
-      </div>
+    <section className={cx("hero")}>
+      <Container>
+        <Grid gutter={{ base: 24, md: 64 }} align="center">
+          <Grid.Col span={{ base: 12, md: 6 }}>
+            <Stack gap={24} className={cx("copy")}>
+              <div className="sy-label">THE RECEIVING LAYER FOR PHYSICAL SPEND</div>
+              <Title order={1} className={cx("headline")}>Receive through Sanyya, wherever you buy.</Title>
+              <Text className={cx("sub")}>
+                Snap the packing slip and Sanyya checks the delivery in, flags what's wrong, and updates your inventory. One place for everything that arrives, no matter who ordered it or where it came from.
+              </Text>
+              <Group gap={24} mt={8} className={cx("actions")}>
+                <StartButton buttonLocation="hero" size="md" />
+                <Link to="/receiving" className={cx("link")}>
+                  See how receiving works <IconArrowRight size={18} stroke={1.5} aria-hidden="true" />
+                </Link>
+              </Group>
+            </Stack>
+          </Grid.Col>
+          <Grid.Col span={{ base: 12, md: 6 }} mt={{ base: 32, md: 0 }} className={cx("visual")}>
+            <ReceivingDemo steps={["snap", "read", "match", "received"]} size="hero" showCaptions={false} showTabs={false} />
+          </Grid.Col>
+        </Grid>
+      </Container>
     </section>
   );
 }

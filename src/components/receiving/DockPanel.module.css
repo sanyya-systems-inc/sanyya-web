@@ -1,0 +1,86 @@
+.step { min-height: 70vh; display: flex; align-items: center; opacity: .3; transition: opacity 300ms ease-out; }
+.stepOn { opacity: 1; }
+.counter { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .08em; color: #A9A6B8; margin-bottom: 16px; }
+.h { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; color: #F4F3F7; margin: 0 0 12px; }
+.b { font-size: 17px; line-height: 1.6; color: #A9A6B8; margin: 0; max-width: 440px; }
+.link { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; color: #F4F3F7; text-decoration: none; font-weight: 500; }
+.link:hover { color: var(--sy-paper); }
+.sticky { position: sticky; top: 80px; display: flex; justify-content: center; }
+.mStack { display: flex; flex-direction: column; gap: 72px; }
+.mPhone { display: flex; justify-content: center; margin-top: 32px; }
+.layer { position: absolute; inset: 0; opacity: 0; transition: opacity 250ms ease-out; }
+.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .layer, .step { transition: none; } }
+.scr { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 60px 20px 20px; color: #F4F3F7; font-size: 15px !important; }
+.appHead { padding-bottom: 12px; border-bottom: 1px solid #2A2935; margin-bottom: 18px; color: #A9A6B8; }
+.scrBody { flex: 1; display: flex; flex-direction: column; gap: 14px; min-height: 0; position: relative; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent); padding-bottom: 24px; }
+.scrBody > * { flex-shrink: 0; }
+.foot { flex: none; display: flex; flex-direction: column; gap: 16px; padding-top: 8px; }
+.title { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 24px; }
+.mono { font-family: "JetBrains Mono", monospace; font-size: 13px; }
+.muted { color: #A9A6B8; }
+.lbl { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .08em; color: #A9A6B8; margin-bottom: -6px; }
+.btn { flex: none; display: flex; align-items: center; justify-content: center; gap: 6px; height: 50px; border-radius: 10px; background: #F4F3F7; color: #14141B; font-weight: 500; font-size: 15px; }
+.card { display: flex; gap: 12px; padding: 16px 14px; background: #1B1A24; border: 1px solid #2A2935; border-radius: 10px; }
+.cardText { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.row { display: flex; justify-content: space-between; gap: 8px; }
+.box { width: 22px; height: 22px; flex: none; border-radius: 6px; border: 1px solid #3A3946; display: grid; place-items: center; transition: all 200ms; }
+.boxOn { background: #ECE6DA; border-color: #ECE6DA; color: #14141B; }
+.boxShort { border-color: #F2A93B; }
+.amberChip, .tagOn { color: #F2A93B !important; border-color: #F2A93B !important; background: rgba(242,169,59,.15); }
+.amberChip { align-self: flex-start; font-family: "JetBrains Mono", monospace; font-size: 11px; border: 1px solid; border-radius: 4px; padding: 2px 6px; }
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ph { position: relative; aspect-ratio: 1; border-radius: 10px; background: #1B1A24; border: 1px solid #2A2935; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #A9A6B8; opacity: 0; transform: scale(.85); transition: opacity 250ms, transform 250ms cubic-bezier(.2,1.4,.4,1); }
+.pop { opacity: 1; transform: none; }
+.phLbl { font-size: 10px; }
+.phSmall { width: 96px; aspect-ratio: 1; }
+.ill { width: 40px; height: 40px; fill: none; stroke: #A9A6B8; stroke-width: 1.5; }
+.addPh { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border: 1px dashed #3A3946; border-radius: 10px; color: #A9A6B8; font-size: 14px; }
+.dot { position: absolute; top: 8px; right: 8px; width: 9px; height: 9px; border-radius: 50%; background: #F2A93B; }
+.reading { display: flex; align-items: center; gap: 10px; font-family: "JetBrains Mono", monospace; font-size: 48px; margin: 12px 0 8px; }
+.reading svg { color: #A9A6B8; }
+.range { position: relative; height: 8px; border-radius: 4px; background: #1B1A24; border: 1px solid #2A2935; }
+.band { position: absolute; top: 0; bottom: 0; left: 16.67%; width: 33.33%; background: rgba(236,230,218,.25); }
+.marker { position: absolute; top: -6px; width: 2px; height: 18px; background: #F4F3F7; transition: left 600ms ease-out; }
+.ticks { position: relative; height: 18px; font-size: 12px; }
+.ticks span { position: absolute; transform: translateX(-50%); }
+.inRange { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; font-family: "JetBrains Mono", monospace; font-size: 11px; background: rgba(244,243,247,.08); border-radius: 4px; padding: 4px 8px; transition: opacity 300ms; }
+.meta { margin-top: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #A9A6B8; border-top: 1px solid #2A2935; padding-top: 12px; }
+.avatar { flex: 0 0 20px; width: 20px; height: 20px; border-radius: 50%; background: #1B1A24; border: 1px solid #2A2935; display: grid; place-items: center; font-family: "JetBrains Mono", monospace; font-size: 10px; color: #F4F3F7; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .04em; color: #A9A6B8; border: 1px solid #2A2935; border-radius: 4px; padding: 4px 7px; transition: all 150ms; }
+.field { min-height: 44px; display: flex; align-items: center; padding: 0 12px; border: 1px solid #2A2935; border-radius: 8px; background: #1B1A24; }
+.putRow { display: flex; flex-direction: column; gap: 6px; }
+.selWrap { position: relative; }
+.select { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border: 1px solid #2A2935; border-radius: 8px; background: #1B1A24; font-family: "JetBrains Mono", monospace; font-size: 13px; white-space: nowrap; transition: border-color 200ms; }
+.select svg { color: #A9A6B8; flex: none; }
+.selFocus { border-color: rgba(236,230,218,.6); }
+.dd { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: #1B1A24; border: 1px solid #2A2935; border-radius: 8px; padding: 4px; z-index: 3; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+.opt { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px; border-radius: 6px; font-family: "JetBrains Mono", monospace; font-size: 12px; }
+.opt svg { color: #A9A6B8; }
+.optHi { background: rgba(244,243,247,.08); }
+.toast { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-radius: 10px; background: #2A2935; font-family: "JetBrains Mono", monospace; font-size: 13px; opacity: 0; transform: translateY(16px); transition: opacity 300ms, transform 300ms; }
+.toastOn { opacity: 1; transform: none; }
+.toast:not(.toastOn) { display: none; }
+.progress { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+.bar { height: 4px; border-radius: 2px; background: #2A2935; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: #ECE6DA; transition: width 500ms ease-out; }
+.timeline { display: flex; justify-content: space-between; border-top: 1px solid #2A2935; padding-top: 12px; }
+.tl { display: flex; align-items: center; gap: 6px; opacity: .3; transition: opacity 200ms; }
+.tlOn { opacity: 1; }
+.tlDot { width: 6px; height: 6px; border-radius: 50%; background: #ECE6DA; }
+.toggleRow { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; }
+.toggle { width: 38px; height: 22px; border-radius: 11px; background: #2A2935; position: relative; flex: none; transition: background 200ms; }
+.toggle > span { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #A9A6B8; transition: transform 200ms, background 200ms; }
+.toggleOn { background: #ECE6DA; }
+.toggleOn > span { transform: translateX(16px); background: #14141B; }
+.iconTile { width: 40px; height: 40px; border-radius: 8px; background: #1B1A24; border: 1px solid #2A2935; display: grid; place-items: center; color: #A9A6B8; flex: none; }
+.amberLine { color: #F2A93B; font-family: "JetBrains Mono", monospace; font-size: 12px; }
+.putScr .scrBody { gap: 10px; }
+.photos .ph { aspect-ratio: 1.35; }
+
+@media (max-width: 767px) {
+  .step { opacity: 1; min-height: 0; }
+  .sticky { position: static; }
+  .ph, .toast, .tl, .inRange { opacity: 1; transform: none; transition: none; }
+}

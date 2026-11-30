@@ -2,12 +2,16 @@ services:
   - type: web
     name: sanyya-web
     runtime: static
-    buildCommand: npm install && npm run build
-    staticPublishPath: ./dist
+    # The site is TanStack Start: build the Node server, render every page once,
+    # and publish the HTML with the client assets as plain static files.
+    buildCommand: npm install && npm run build:static
+    staticPublishPath: ./.output/public
     pullRequestPreviewsEnabled: true
     envVars:
       - key: NODE_VERSION
-        value: 20
+        value: 22
+      - key: NODE_ENV
+        value: production
     headers:
       - path: /*
         name: X-Frame-Options
@@ -19,7 +23,13 @@ services:
         name: Cache-Control
         value: public, max-age=31536000, immutable
     routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
-
+      # Old addresses that still have links pointing at them.
+      - type: redirect
+        source: /product
+        destination: /ordering
+      - type: redirect
+        source: /privacy
+        destination: /legal/privacy
+      - type: redirect
+        source: /terms
+        destination: /legal/terms

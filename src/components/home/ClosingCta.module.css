@@ -1,0 +1,40 @@
+.band { background: var(--sy-surface); border-top: 1px solid var(--sy-border); padding-block: 88px; position: relative; overflow: hidden; isolation: isolate; } /* the footer sits flush against this band — see the flush rule in styles.css */
+.inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: stretch; }
+.copy { display: flex; flex-direction: column; align-items: flex-start; text-align: left; max-width: 720px; min-width: 0; }
+.tear { width: 120px; border-top: 1px dashed var(--sy-accent); margin-bottom: 32px; }
+.h { --sy-close-fz: 34px; max-width: 720px; text-wrap: balance; line-height: 1.1; }
+.sub { color: var(--sy-muted); font-size: 18px; margin: 20px 0 36px; max-width: 720px; text-wrap: pretty; }
+.note { font: 12px "JetBrains Mono", monospace; color: var(--sy-muted); margin: 0 0 16px; text-transform: uppercase; letter-spacing: .04em; }
+.noteBody { font: 15px/1.5 Inter, sans-serif; color: var(--sy-muted); margin: 0 0 16px; }
+/* A secondary contact button sits 24px under the note, flush with the text above it. */
+.copy > [class*="sy-secondary"] { margin-top: 24px; align-self: flex-start; }
+.note:has(+ [class*="sy-secondary"]), .noteBody:has(+ [class*="sy-secondary"]) { margin-bottom: 0; }
+.figureWrap { position: relative; min-width: 0; }
+.figure { position: absolute; right: 0; top: 50%; transform: translateY(-50%); height: 380px; max-width: 100%; width: auto; object-fit: contain; display: block; opacity: 1; }
+/* Two columns from 900px up: text left, drawing right. Below that: drawing first, then text. */
+@media (min-width: 56.25em) {
+  .inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+}
+/* Mobile (below 768px) keeps the headline at 34px; from 768px up it scales to 52px. */
+@media (min-width: 48em) {
+  .h { --sy-close-fz: clamp(40px, 6vw, 52px); }
+}
+/* From 1200px up the text column gets its full 720px measure; the drawing keeps the rest. */
+@media (min-width: 75em) {
+  .inner { grid-template-columns: minmax(0, 720px) minmax(0, 1fr); }
+}
+@media (max-width: 56.24em) {
+  .figureWrap { position: static; display: flex; justify-content: center; order: -1; }
+  .figure { position: static; transform: none; height: 220px; width: auto; max-width: 100%; opacity: 1; }
+}
+@media (min-width: 48em) { .band { padding-block: 140px; } }
+@media (max-width: 47.99em) {
+  .band { padding-block: 48px; }
+  .figureWrap { display: none; }
+}
+
+@media (max-width: 767px) {
+  .actionSpacer { display: none; }
+  .sub { margin: 12px 0 0; }
+  .note, .noteBody { margin: 12px 0 0; }
+}

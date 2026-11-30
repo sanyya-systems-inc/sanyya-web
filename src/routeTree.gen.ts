@@ -9,161 +9,159 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WhySanyyaRouteImport } from './routes/why-sanyya'
-import { Route as PricingRouteImport } from './routes/pricing'
-import { Route as IntegrationsRouteImport } from './routes/integrations'
-import { Route as BlogRouteImport } from './routes/blog'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ProductIndexRouteImport } from './routes/product.index'
-import { Route as SolutionsSplatRouteImport } from './routes/solutions.$'
-import { Route as ProductSlugRouteImport } from './routes/product.$slug'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as InventoryRouteImport } from './routes/inventory'
+import { Route as OrderingRouteImport } from './routes/ordering'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ProductRouteImport } from './routes/product'
+import { Route as ReceivingRouteImport } from './routes/receiving'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as LegalPrivacyRouteImport } from './routes/legal.privacy'
+import { Route as LegalTermsRouteImport } from './routes/legal.terms'
 
-const WhySanyyaRoute = WhySanyyaRouteImport.update({
-  id: '/why-sanyya',
-  path: '/why-sanyya',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IntegrationsRoute = IntegrationsRouteImport.update({
-  id: '/integrations',
-  path: '/integrations',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProductIndexRoute = ProductIndexRouteImport.update({
-  id: '/product/',
-  path: '/product/',
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SolutionsSplatRoute = SolutionsSplatRouteImport.update({
-  id: '/solutions/$',
-  path: '/solutions/$',
+const InventoryRoute = InventoryRouteImport.update({
+  id: '/inventory',
+  path: '/inventory',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProductSlugRoute = ProductSlugRouteImport.update({
-  id: '/product/$slug',
-  path: '/product/$slug',
+const OrderingRoute = OrderingRouteImport.update({
+  id: '/ordering',
+  path: '/ordering',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductRoute = ProductRouteImport.update({
+  id: '/product',
+  path: '/product',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReceivingRoute = ReceivingRouteImport.update({
+  id: '/receiving',
+  path: '/receiving',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalPrivacyRoute = LegalPrivacyRouteImport.update({
+  id: '/legal/privacy',
+  path: '/legal/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalTermsRoute = LegalTermsRouteImport.update({
+  id: '/legal/terms',
+  path: '/legal/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/blog': typeof BlogRoute
-  '/integrations': typeof IntegrationsRoute
-  '/pricing': typeof PricingRoute
-  '/why-sanyya': typeof WhySanyyaRoute
-  '/product/$slug': typeof ProductSlugRoute
-  '/solutions/$': typeof SolutionsSplatRoute
-  '/product/': typeof ProductIndexRoute
+  '/about': typeof AboutRoute
+  '/inventory': typeof InventoryRoute
+  '/ordering': typeof OrderingRoute
+  '/privacy': typeof PrivacyRoute
+  '/product': typeof ProductRoute
+  '/receiving': typeof ReceivingRoute
+  '/terms': typeof TermsRoute
+  '/legal/privacy': typeof LegalPrivacyRoute
+  '/legal/terms': typeof LegalTermsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/blog': typeof BlogRoute
-  '/integrations': typeof IntegrationsRoute
-  '/pricing': typeof PricingRoute
-  '/why-sanyya': typeof WhySanyyaRoute
-  '/product/$slug': typeof ProductSlugRoute
-  '/solutions/$': typeof SolutionsSplatRoute
-  '/product': typeof ProductIndexRoute
+  '/about': typeof AboutRoute
+  '/inventory': typeof InventoryRoute
+  '/ordering': typeof OrderingRoute
+  '/privacy': typeof PrivacyRoute
+  '/product': typeof ProductRoute
+  '/receiving': typeof ReceivingRoute
+  '/terms': typeof TermsRoute
+  '/legal/privacy': typeof LegalPrivacyRoute
+  '/legal/terms': typeof LegalTermsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/blog': typeof BlogRoute
-  '/integrations': typeof IntegrationsRoute
-  '/pricing': typeof PricingRoute
-  '/why-sanyya': typeof WhySanyyaRoute
-  '/product/$slug': typeof ProductSlugRoute
-  '/solutions/$': typeof SolutionsSplatRoute
-  '/product/': typeof ProductIndexRoute
+  '/about': typeof AboutRoute
+  '/inventory': typeof InventoryRoute
+  '/ordering': typeof OrderingRoute
+  '/privacy': typeof PrivacyRoute
+  '/product': typeof ProductRoute
+  '/receiving': typeof ReceivingRoute
+  '/terms': typeof TermsRoute
+  '/legal/privacy': typeof LegalPrivacyRoute
+  '/legal/terms': typeof LegalTermsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/blog'
-    | '/integrations'
-    | '/pricing'
-    | '/why-sanyya'
-    | '/product/$slug'
-    | '/solutions/$'
-    | '/product/'
+    | '/about'
+    | '/inventory'
+    | '/ordering'
+    | '/privacy'
+    | '/product'
+    | '/receiving'
+    | '/terms'
+    | '/legal/privacy'
+    | '/legal/terms'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/blog'
-    | '/integrations'
-    | '/pricing'
-    | '/why-sanyya'
-    | '/product/$slug'
-    | '/solutions/$'
+    | '/about'
+    | '/inventory'
+    | '/ordering'
+    | '/privacy'
     | '/product'
+    | '/receiving'
+    | '/terms'
+    | '/legal/privacy'
+    | '/legal/terms'
   id:
     | '__root__'
     | '/'
-    | '/blog'
-    | '/integrations'
-    | '/pricing'
-    | '/why-sanyya'
-    | '/product/$slug'
-    | '/solutions/$'
-    | '/product/'
+    | '/about'
+    | '/inventory'
+    | '/ordering'
+    | '/privacy'
+    | '/product'
+    | '/receiving'
+    | '/terms'
+    | '/legal/privacy'
+    | '/legal/terms'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  BlogRoute: typeof BlogRoute
-  IntegrationsRoute: typeof IntegrationsRoute
-  PricingRoute: typeof PricingRoute
-  WhySanyyaRoute: typeof WhySanyyaRoute
-  ProductSlugRoute: typeof ProductSlugRoute
-  SolutionsSplatRoute: typeof SolutionsSplatRoute
-  ProductIndexRoute: typeof ProductIndexRoute
+  AboutRoute: typeof AboutRoute
+  InventoryRoute: typeof InventoryRoute
+  OrderingRoute: typeof OrderingRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ProductRoute: typeof ProductRoute
+  ReceivingRoute: typeof ReceivingRoute
+  TermsRoute: typeof TermsRoute
+  LegalPrivacyRoute: typeof LegalPrivacyRoute
+  LegalTermsRoute: typeof LegalTermsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/why-sanyya': {
-      id: '/why-sanyya'
-      path: '/why-sanyya'
-      fullPath: '/why-sanyya'
-      preLoaderRoute: typeof WhySanyyaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/integrations': {
-      id: '/integrations'
-      path: '/integrations'
-      fullPath: '/integrations'
-      preLoaderRoute: typeof IntegrationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -171,25 +169,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/product/': {
-      id: '/product/'
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inventory': {
+      id: '/inventory'
+      path: '/inventory'
+      fullPath: '/inventory'
+      preLoaderRoute: typeof InventoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ordering': {
+      id: '/ordering'
+      path: '/ordering'
+      fullPath: '/ordering'
+      preLoaderRoute: typeof OrderingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product': {
+      id: '/product'
       path: '/product'
-      fullPath: '/product/'
-      preLoaderRoute: typeof ProductIndexRouteImport
+      fullPath: '/product'
+      preLoaderRoute: typeof ProductRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/solutions/$': {
-      id: '/solutions/$'
-      path: '/solutions/$'
-      fullPath: '/solutions/$'
-      preLoaderRoute: typeof SolutionsSplatRouteImport
+    '/receiving': {
+      id: '/receiving'
+      path: '/receiving'
+      fullPath: '/receiving'
+      preLoaderRoute: typeof ReceivingRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/product/$slug': {
-      id: '/product/$slug'
-      path: '/product/$slug'
-      fullPath: '/product/$slug'
-      preLoaderRoute: typeof ProductSlugRouteImport
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/privacy': {
+      id: '/legal/privacy'
+      path: '/legal/privacy'
+      fullPath: '/legal/privacy'
+      preLoaderRoute: typeof LegalPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/terms': {
+      id: '/legal/terms'
+      path: '/legal/terms'
+      fullPath: '/legal/terms'
+      preLoaderRoute: typeof LegalTermsRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -197,14 +237,26 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  BlogRoute: BlogRoute,
-  IntegrationsRoute: IntegrationsRoute,
-  PricingRoute: PricingRoute,
-  WhySanyyaRoute: WhySanyyaRoute,
-  ProductSlugRoute: ProductSlugRoute,
-  SolutionsSplatRoute: SolutionsSplatRoute,
-  ProductIndexRoute: ProductIndexRoute,
+  AboutRoute: AboutRoute,
+  InventoryRoute: InventoryRoute,
+  OrderingRoute: OrderingRoute,
+  PrivacyRoute: PrivacyRoute,
+  ProductRoute: ProductRoute,
+  ReceivingRoute: ReceivingRoute,
+  TermsRoute: TermsRoute,
+  LegalPrivacyRoute: LegalPrivacyRoute,
+  LegalTermsRoute: LegalTermsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

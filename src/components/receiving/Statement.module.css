@@ -1,0 +1,35 @@
+.statementSection { padding-bottom: 0; }
+.statement { text-align: center; container-type: inline-size; }
+.text {
+  margin: 0 auto;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 500;
+  /* Longest line is ~21.8em at -0.02em tracking; 4.55cqw keeps the manual
+     breaks from wrapping at any width, capping at 64px. */
+  font-size: min(64px, 4.55cqw);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 992px) { .text { font-size: min(44px, 4.55cqw); } }
+@media (max-width: 767px) {
+  .statementSection { padding-bottom: 48px; }
+  .text { font-size: 30px; }
+  .br { display: none; }
+}
+.figWrap { margin: 64px auto 0; width: 100%; max-width: 960px; display: flex; justify-content: center; }
+@media (max-width: 639px) { .figWrap { display: none; } }
+.fig {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  opacity: 1;
+}
+@media (max-width: 767px) { .fig { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .fig { opacity: 1; transform: none; transition: none; } }
+
+@media (max-width: 767px) {
+  .statement { text-align: left; }
+  main .statement p.text.text { font: 500 28px/1.15 "Space Grotesk", sans-serif !important; letter-spacing: -0.01em; text-wrap: initial; color: var(--sy-heading-bright) !important; }
+  .text, .text span { color: var(--sy-heading-bright) !important; }
+  .figWrap { margin-top: 32px; }
+}
