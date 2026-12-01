@@ -4,14 +4,12 @@ services:
     runtime: static
     # The site is TanStack Start: build the Node server, render every page once,
     # and publish the HTML with the client assets as plain static files.
-    buildCommand: npm install && npm run build:static
+    buildCommand: npm install --include=dev && npm run build:static
     staticPublishPath: ./.output/public
     pullRequestPreviewsEnabled: true
     envVars:
       - key: NODE_VERSION
         value: 22
-      - key: NODE_ENV
-        value: production
     headers:
       - path: /*
         name: X-Frame-Options
